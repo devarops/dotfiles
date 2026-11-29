@@ -42,7 +42,7 @@ open () {
     tmux send-keys  -t "$session_name:5" "cd $HOME/repositorios/$directory_name" ENTER
     tmux send-keys  -t "$session_name:5" "pi --model deepseek-flash --prompt-template /home/evaro/.config/opencode/commands/" ENTER
   fi
-  tmux switch -t "$session_name:1"
+  tmux switch-client -t "$session_name:1"
 }
 
 
@@ -103,7 +103,7 @@ fw () {
     tmux send-keys -t free_writing:1 "touch $HOME/repositorios/b00d02_free_writing_2023/$(date +%F).md" ENTER
     tmux send-keys -t free_writing:1 "vim $HOME/repositorios/b00d02_free_writing_2023/$(date +%F).md" ENTER
   fi
-  tmux switch -t free_writing
+  tmux switch-client -t free_writing
 }
 
 #   ____  _   _                                  __ _           
