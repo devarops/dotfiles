@@ -2,9 +2,10 @@ vim.lsp.config('*', {
   root_markers = { '.git' },
 })
 
-vim.lsp.enable(
-  'r_language_server'
-)
+vim.lsp.enable({
+  'r_language_server',
+  'pyright',
+})
 
 -- Enable LSP complition: https://gpanders.com/blog/whats-new-in-neovim-0-11/#builtin-auto-completion
 vim.api.nvim_create_autocmd('LspAttach', {
