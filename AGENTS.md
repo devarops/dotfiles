@@ -13,8 +13,7 @@ out, and hides untracked files.
 
 - **Shell**: `.bash_aliases` (aliases; sources `.bash_functions` and `~/.vault/.secrets`),
   `.bash_functions` (`devserver`, `open`, `close`, `fw`).
-- **Terminal**: `.tmux.conf`; `.config/ghostty/config.ghostty` (font, theme, window
-  options).
+- **Terminal**: `.tmux.conf`.
 - **Editor**: `.config/nvim/` (Lua). `omegadeck.lua` is a separate profile referenced by
   `.journalotrc`.
 - **OpenCode**: `.config/opencode/` — `commands/`, `prose-options.md`,
@@ -50,8 +49,7 @@ out, and hides untracked files.
 - **Commits**: a gitmoji followed by an imperative English summary under 72 characters,
   a blank second line, then a short body explaining why.
 - **Verification**: no test suite, CI, or build. Read the affected file; `bash -n`
-  checks shell syntax. Ghostty validates with
-  `ghostty +validate-config --config-file=<path>`.
+  checks shell syntax.
 - **Secrets**: `~/.vault/.secrets` is sourced by the shell and is not in this repository.
   Never commit secrets, tokens, or private keys.
 - **Release**: `/release-version` follows its release gates.
