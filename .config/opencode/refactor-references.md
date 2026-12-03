@@ -60,8 +60,7 @@ identical.
 
 ## Measuring
 
-1. Run `docker exec ${PWD##*/}_dev make crap` (the TDD commands keep their `<container_name>`
-   form). If the target is missing, report that and stop.
+1. Run `docker exec ${PWD##*/}_dev make crap`. If the target is missing, report that and stop.
 2. A non-zero exit means the repository gate found a function above `8`. Read the output; do not
    treat the exit status as a failure.
 3. Find the whole-population report, whether printed by the target or named as a file in its
@@ -99,6 +98,10 @@ and after `mean` and `max`.
 These are secondary. They break a tie between candidate refactorings whose estimated effects on
 the mean and max are equal. They come from ISO/IEC 5055:2021 and its identical OMG ASCQM 1.1
 text.
+
+When two candidates tie on CRAP, prefer the one with less duplication, lower complexity, fewer
+parameters, smaller files, fewer hard-coded literals, and less dynamic code. The thresholds below
+define when ISO 5055 counts a weakness; for a tiebreak, less is better even below a threshold.
 
 | Practice | Unit | Rule | CWE |
 | --- | --- | --- | --- |
