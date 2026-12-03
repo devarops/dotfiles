@@ -124,10 +124,6 @@ Parameters: none.
 Apply small, safe refactorings.
 Parameters: none.
 
-### /afk-score
-Evaluate the codebase for code smells and assign scores based on adherence to best practices.
-Parameters: none.
-
 ### /tdd-green
 Produce the smallest possible production code required to make the current failing test pass.
 Parameters: none.

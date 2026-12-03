@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `afk-acceptance` is now `atdd-acceptance`; it reports a failing criterion without a phase error and removes one `skip` for the harness to commit.
 - The TDD and AFK commands now distinguish unit tests from acceptance tests; Green and Refactor run only the unit suite.
 - `open` starts the session with the development container (`dev-run`).
+- The `*-refactor` OpenCode commands now select and accept refactorings by the CRAP mean/max Pareto rule.
+
+### Removed
+
+- The `afk-score` OpenCode command and `quality-practices.md`: their ISO 5055 content moved into `refactor-references.md`.
 
 ### Fixed
 
