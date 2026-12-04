@@ -269,7 +269,7 @@ Parameters: none.
 ## Session and utility
 
 ### /ask-me
-Interview the user briefly until the idea is clear.
+Interview the user until the idea is clear and its decisions are settled.
 Parameters: none.
 
 ### /commit-message
@@ -283,10 +283,6 @@ Parameters: none.
 ### /fix-citation
 Rank the bibliography references that can fix one citation, reading each candidate in full and quoting evidence.
 Parameters: citation from the context.
-
-### /grill-me
-Interview the user exhaustively until every decision is settled.
-Parameters: none.
 
 ### /iterate-quickfix-list
 Walk a list one item at a time.

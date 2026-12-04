@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `ask-me` now carries the merged interview prompt at a middle depth, with tradeoffs, a recommendation, and one stop rule.
 - `end` now runs `sync-design` after `sync-agents`, before `sync-docs`, and `sync-specs` after `sync-readme`, before `sync-todo`.
 - `sync-agents` keeps the developer manual; the system's workflow and shape live in `DESIGN.md`.
 - `sync-docs` lists the current public interface only; planned elements live in skipped specs and `DESIGN.md`.
@@ -36,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - The `afk-score` OpenCode command and `quality-practices.md`: their ISO 5055 content moved into `refactor-references.md`.
+- The `grill-me` OpenCode command; `ask-me` now covers its exhaustive depth.
 
 ### Fixed
 
