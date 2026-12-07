@@ -67,6 +67,12 @@ Work one entry per action, from the first entry up to today: ask what the entry 
 should happen to it, wait, then state one handling — remove it, carry it to Todoist, or route
 the note — and wait. Leave entries later than today in place.
 
+## Next Actions
+
+Say "Open Todoist in the GECI account, and verify that every open task's description opens with a next action that complies with ~/.config/opencode/next-action-checks.md. Tell me when it holds or what fails." and wait.
+If any fail, say "Fix them, then tell me when every task in GECI complies." and wait.
+When GECI holds, repeat both instructions for Personal.
+
 ## Priority list and Kanban
 
 Say "Go to pages 28 and 29." and wait.
