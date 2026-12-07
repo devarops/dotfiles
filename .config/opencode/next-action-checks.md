@@ -1,12 +1,8 @@
 # Next-action checks
 
-Canonical source for `update-issue` and the "review starred email" skill. Keep the skill's copy synchronized, or make the skill read this file.
-
 ## The next-action checks
 
-These four checks are the canonical definition of a next action. They are copied verbatim into the "review starred email" skill, which applies them before it writes a task. If you change a check here, change it there in the same edit.
-
-A next action passes the next-action checks only when all four are true:
+The four checks below are the canonical definition of a next action. A next action passes the next-action checks only when all four are true:
 1. Verb + object: the action opens with a verb and its object (what do I do, to what?), and that verb + object describes the literal first move.
    Exception: a bounded wait is a valid first move. A wait qualifies only when the line names what is being waited for, gives a date as DD/Mmm/YYYY, and that date is no more than fourteen days away. A wait that is undated, or dated further out, fails this check.
 2. Fits in one sitting: one sitting is 15 to 30 minutes.
