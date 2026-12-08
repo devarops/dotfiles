@@ -10,8 +10,8 @@ No argument is declared. Take the item from the conversation: a number, a descri
 
 - Resolve `<root>` with `git rev-parse --show-toplevel`; if it fails, report and stop.
 - Run `git check-ignore -q .OPEN.md` from `<root>`; if it fails, report that the global ignore rule is missing and stop.
-- Read `<root>/.OPEN.md` and `<root>/TODO.md`. An item is a `- [ ] ` or `- [*] ` line; its `Test:` is the next line when it starts with six spaces and `Test:`. Skip every other line in `.OPEN.md`.
-- The item must exist and have a `Test:` line. If it lacks one, report and stop; do not move it.
+- Read `<root>/.OPEN.md` and `<root>/TODO.md`. An item is a `- [ ] ` or `- [*] ` line; its `Done:` line is the next line when it starts with six spaces and `Done:`. Skip every other line in `.OPEN.md`.
+- The item must exist and have a `Done:` line. If it lacks one, report and stop; do not move it.
 
 ## Destination
 
@@ -21,7 +21,7 @@ No argument is declared. Take the item from the conversation: a number, a descri
 
 ```
 - [ ] <description>
-      Test: <test>
+      Done: <done>
 ```
 
 - Place it at the end of the list, after the last item.

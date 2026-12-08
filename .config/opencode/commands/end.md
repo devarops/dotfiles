@@ -28,7 +28,7 @@ Verify and report any mismatch.
 `DESIGN.md` describes the system as a workflow with one status row per block; every built row names passing evidence, and every planned row names the missing artifact or says `no artifact yet`.
 `DOCS.md` lists all current public-interface elements and nothing else; it lists no planned element.
 `CHANGELOG.md` records all changes to `DOCS.md` elements, and nothing else.
-`TODO.md` is a flat ordered list; every item has a `Test:` line, and no item carries design detail.
+`TODO.md` is a flat ordered list; every item has a `Done:` line, and no item carries design detail.
 `specs/*.spec.toml` holds observable criteria; no criterion is restated in `DESIGN.md` or `DOCS.md`.
 
 ## Hand off

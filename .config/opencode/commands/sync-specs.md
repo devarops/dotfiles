@@ -33,7 +33,7 @@ For each ready item in file order:
 
 - **Covered** by a criterion or test: delete the item.
 - **Not covered**: write the artifact, matching an existing spec or test by subject. Create `specs/<slug>.spec.toml` or `tests/test_<feature>.py` only when nothing fits; ask when two fit. A criterion names exactly one verify command. A skipped test's reason names its blocker. Then delete the item.
-- **Group or shared blocker**: keep one two-line item whose `Test:` line names the nodes and the blocker; never restate behavior.
+- **Group or shared blocker**: keep one two-line item whose `Done:` line names the nodes and the blocker; never restate behavior.
 - **No design**: keep the item and report the block it needs.
 - **Not ready**: leave it and record the missing decision.
 

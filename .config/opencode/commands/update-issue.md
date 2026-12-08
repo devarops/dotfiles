@@ -36,10 +36,10 @@ Never repair silently; preserve a valid line 1 and ask only when it is missing, 
 ## Body
 
 Write in the issue's language. Use `Context`, `Open`, `Closed` in English and `Contexto`, `Pendientes`, `Terminado` in Spanish.
-Line 1 is `- [ ] <next action>. Test: <done>`, or `Prueba:` in Spanish.
+Line 1 is `- [ ] <next action>. Done: <done>`, or `Hecho:` in Spanish.
 
 ```markdown
-- [ ] <next action>. Test: <done>
+- [ ] <next action>. Done: <done>
 
 ## Context
 <free structure: what and why, material, references>

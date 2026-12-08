@@ -179,7 +179,7 @@ Mark one open item as the current focus.
 Parameters: none.
 
 ### /task-list
-Show the session open items with numbers, focus, and Tests.
+Show the session open items with numbers, focus, and Done lines.
 Parameters: none.
 
 ### /task-move
@@ -187,7 +187,7 @@ Move one open item into the TODO.md list.
 Parameters: none.
 
 ### /task-purge
-Remove open items whose Test passes, asking about the ones it cannot evaluate.
+Remove open items whose Done line passes, asking about the ones it cannot evaluate.
 Parameters: none.
 
 ### /task-remove

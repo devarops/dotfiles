@@ -97,7 +97,7 @@ Configuration files, aliases, and internal helpers are implementation, not part 
   commits, and reads uncommitted changes as input. Use `git log --max-count 8` with no
   pathspec; the detector catches a missing `/end`. `DESIGN.md` is read as a root document but
   is not part of the detector.
-- `task-*` tracks `.OPEN.md`: flat `- [ ]` or `- [*]` items with a six-space `Test:` line.
+- `task-*` tracks `.OPEN.md`: flat `- [ ]` or `- [*]` items with a six-space `Done:` line.
   `/start` accepts only an absent or zero-byte file; `sync-todo` purges and deletes it.
 - `sync-*` brings the six documentation files in line — `README.md`, `AGENTS.md`, `DESIGN.md`,
   `DOCS.md`, `CHANGELOG.md`, and `TODO.md` — plus `specs/`. `/sync-design` keeps the design's
@@ -107,7 +107,7 @@ Configuration files, aliases, and internal helpers are implementation, not part 
 - `DESIGN.md` is the system's prose flowchart: one block per top-level section, a
   `planned`/`built` status table with evidence, local rationale per block, and a closing
   decisions section. `AGENTS.md` is the developer manual, not the design.
-- `TODO.md` is a flat ordered list: one item and a six-space `Test:` line, no `##` sections,
+- `TODO.md` is a flat ordered list: one item and a six-space `Done:` line, no `##` sections,
   and no design detail; the list order is the build order. The design detail lives in
   `DESIGN.md`.
 - `reconcile-backlog` probes the live public API, rewrites the client's API-assumption

@@ -34,7 +34,7 @@ Maintain `## API assumptions` in `TODO.md` as a table with these columns: Assump
 
 Read the previous table before rewriting it, so the report can name the deltas. The item table has these columns: Item, Source, State, Evidence. `Source` is the spec path or test node; `Evidence` is the probe result or missing artifact that decided the state.
 
-List every `TODO.md` bullet and every skipped criterion (`skip =` in a spec) and skipped test (`@pytest.mark.skip` or `{ skip: ... }`) that no bullet owns. A bullet owns the criteria and tests its `Test:` line names; when it names none, the bullet and the criterion or test are separate rows. Report a bullet whose title matches a spec but whose `Test:` line is missing.
+List every `TODO.md` bullet and every skipped criterion (`skip =` in a spec) and skipped test (`@pytest.mark.skip` or `{ skip: ... }`) that no bullet owns. A bullet owns the criteria and tests its `Done:` line names; when it names none, the bullet and the criterion or test are separate rows. Report a bullet whose title matches a spec but whose `Done:` line is missing.
 
 Give each item one state:
 
