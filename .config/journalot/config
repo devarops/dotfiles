@@ -1,6 +1,9 @@
 # Auto-sync without prompts
 AUTOSYNC=true
 
+# Git branch
+GIT_BRANCH=develop
+
 # Custom journal directory (optional)
 JOURNAL_DIR="/home/evaro/repositorios/b00d02_free_writing_2023"
 
