@@ -99,11 +99,11 @@ Parameters: $1 blog post.
 ## ATDD
 
 ### /atdd-acceptance
-Evaluate the acceptance spec, report the first failing criterion, and activate one skipped criterion.
+Evaluate the acceptance suite, report the first failing test, and activate one skipped test.
 Parameters: none.
 
 ### /atdd-red
-Write the acceptance test for the first failing criterion whose test is missing.
+Write the failing body for the activated empty acceptance test.
 Parameters: none.
 
 ## TDD and AFK
@@ -129,7 +129,7 @@ Produce the smallest possible production code required to make the current faili
 Parameters: none.
 
 ### /tdd-red
-Identify the next smallest failing test that incrementally advances the system toward the failing acceptance criterion.
+Identify the next smallest failing test that incrementally advances the system toward the failing acceptance test.
 Parameters: none.
 
 ### /tdd-refactor
@@ -216,8 +216,8 @@ Parameters: none.
 Bring README.md in line with the project for non-technical readers.
 Parameters: none.
 
-### /sync-specs
-Route each TODO item to its verification home and empty the backlog.
+### /sync-acceptance
+Route each TODO item to its acceptance test, unit test, or UI capture, and empty the backlog.
 Parameters: none.
 
 ### /sync-todo

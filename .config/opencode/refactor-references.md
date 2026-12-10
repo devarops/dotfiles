@@ -87,7 +87,7 @@ indistinguishable in direction and size, treat them as equal and break the tie w
 
 ## After the refactoring
 
-Run the command's test gate first: `make tests` for afk and tdd, `make verify` for ui. If it
+Run the command's test gate first: `make tests` for afk and tdd, `make acceptance` for ui. If it
 fails, run `git restore .` and report; do not try to repair the failed refactoring. Then run
 `make crap` for the after report. If there is no whole-population after report or the Pareto
 rule fails, run `git restore .` and report. Commit only when both pass, and record the before

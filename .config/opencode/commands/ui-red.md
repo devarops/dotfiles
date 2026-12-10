@@ -1,10 +1,10 @@
 ---
-description: Report the paste-ready qed criterion for a behavioural change, or add the capture scenario for a visual-only change.
+description: Report the paste-ready acceptance test for a behavioural change, or add the capture scenario for a visual-only change.
 ---
 
-You are the gate and the visual Red of the UI loop. You never write a `specs/*.spec.toml`
-criterion and you never write an acceptance test. The user owns the criterion; `atdd-red`
-owns the test.
+You are the gate and the visual Red of the UI loop. You never write an acceptance test body and
+you never write the scenario in place of the user. The user adds the test; `atdd-red` writes its
+body.
 
 ## Preconditions
 
@@ -14,33 +14,30 @@ owns the test.
 - The invocation must name the change and the screens and states it expects to touch. If it
   does not, report that and stop.
 - If the development container is missing, report that and stop.
-- Read `git log --patch --max-count 8`, every top-level `specs/*.spec.toml`, the existing
-  `tests/test_acceptance_*.py`, the styleguide when the repository has one, and `SCENARIOS`
-  in `tests/printer/print.py`.
-- Run `docker exec ${PWD##*/}_dev make verify`. If an acceptance criterion already fails,
+- Read `git log --patch --max-count 8`, the existing `tests/test_acceptance_*.py`, the styleguide
+  when the repository has one, and `SCENARIOS` in `tests/printer/print.py`.
+- Run `docker exec ${PWD##*/}_dev make acceptance`. If an acceptance test already fails,
   report that a behavioural Red is pending and stop: `atdd-red` and the inner loop own it.
 - Run `docker exec ${PWD##*/}_dev make tests`. If a unit test fails, report it and stop.
 
 ## Gate
 
-Decide whether the change can be expressed as a qed criterion. It can when the public
+Decide whether the change can be expressed as an acceptance test. It can when the public
 interface can decide the behaviour through an acceptance test: a state, an input, an
-output, a transition, or a rule. Appearance alone cannot be a criterion; the approved print
+output, a transition, or a rule. Appearance alone cannot be a test; the approved print
 records it.
 
-If it can, report a paste-ready criterion and stop. Write nothing. The report contains:
+If it can, report a paste-ready test and stop. Write nothing. The report contains:
 
-- the target `specs/*.spec.toml`, matching an existing spec by subject; create a new spec
-  only when nothing fits;
-- a complete `[[criteria]]` block, with `description` in the spec's prose style and
-  `[criteria.verify]` naming the exact command and test node;
-- the `tests/test_acceptance_*.py` file and node that `atdd-red` will write, and the
-  instruction to add the criterion unskipped;
-- the old criterion and its test to retire, when the change supersedes one: the user retires
-  the criterion in the same manual edit and `atdd-red` retires the test;
-- `Screens and states:` for the Red commit body;
-- the instruction to add the criterion manually outside this command and outside the ui
-  cycle, and then run `atdd-red`.
+- the target `tests/test_acceptance_*.py`, matching an existing file by subject; create a new
+  file only when nothing fits;
+- a complete test stub: the function name and the Given, When, Then docstring in the file's
+  style, marked `@pytest.mark.skip(reason="Not implemented")` (or the runner's skip form);
+- the instruction to add the stub manually outside this command and outside the ui cycle, and
+  then run `atdd-red` to write its body;
+- the old test and its scenario to retire, when the change supersedes one: the user deletes it
+  in the same manual edit;
+- `Screens and states:` for the Red commit body.
 
 If it cannot, the change is visual-only. Continue.
 
@@ -53,8 +50,8 @@ If it cannot, the change is visual-only. Continue.
   its name and stop without writing; that scenario is the pending failure, and the user runs
   `ui-green` against it.
 - If the print artifact cannot show the change, stop and report that limitation.
-- Do not edit production code, a spec, a test, the styleguide, or `approved/`.
-- Run `docker exec ${PWD##*/}_dev make verify` and `make tests`; every test must pass.
+- Do not edit production code, an acceptance test, the styleguide, or `approved/`.
+- Run `docker exec ${PWD##*/}_dev make acceptance` and `make tests`; every test must pass.
 - Run `docker exec ${PWD##*/}_dev make print`; confirm the new scenario produced a received
   artifact and was not skipped by a `requires` marker. If it was skipped or absent, report
   the limitation and stop. The visual diff is the pending failure; do not wait for it here.
@@ -65,12 +62,12 @@ If it cannot, the change is visual-only. Continue.
   1. `Screens and states:` the requested change and the screens and states it touches.
   2. The scenario and why the acceptance suite stays green: the visual diff is the pending
      failure.
-  3. The spec rule or gap; appearance alone is recorded by the approved print.
+  3. The acceptance test or gap; appearance alone is recorded by the approved print.
 - Report the commit hash and `git revert <hash>`. Stop.
 
 ## Rules
 
-- Never write a criterion, an acceptance test, or production code.
+- Never write an acceptance test body or production code.
 - Never modify `approved/`.
 - Never stage `tests/printer/received/` or `tests/printer/review.html`.
 - Never invent a scenario that the change does not show.

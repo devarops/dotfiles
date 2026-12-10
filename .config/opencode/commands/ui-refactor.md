@@ -15,7 +15,7 @@ exactly one refactoring per invocation.
 - Work from the repository root. Verify that the working tree is clean; if not, list it and stop.
 - Read the full text of recent commit messages for the lessons, rationale, and recommendations.
 - If the development container is missing, report that and stop.
-- Run `docker exec ${PWD##*/}_dev make verify`; every test must pass. If any fails, report it and
+- Run `docker exec ${PWD##*/}_dev make acceptance`; every test must pass. If any fails, report it and
   stop.
 - Run `docker exec ${PWD##*/}_dev make crap` and locate the whole-population report, following
   `refactor-references.md`. If the target is missing, report that and stop. A non-zero exit is a
@@ -32,8 +32,8 @@ exactly one refactoring per invocation.
 - Prioritize readability, naming, duplication, dead code, and clarity over line count.
 - Apply only the single most important refactoring. If no safe refactoring remains, report that
   and stop without writing or committing.
-- Never touch `tests/printer/print.py`, fixtures, specs, the styleguide, or `approved/`.
-- Run `docker exec ${PWD##*/}_dev make verify` after the refactoring. If any test fails, run
+- Never touch `tests/printer/print.py`, fixtures, acceptance tests, the styleguide, or `approved/`.
+- Run `docker exec ${PWD##*/}_dev make acceptance` after the refactoring. If any test fails, run
   `git restore .` and report it. Do not try to repair the failed refactoring.
 - Run `docker exec ${PWD##*/}_dev make crap` again and locate the whole-population after report.
   If there is no report, or the after mean and max do not satisfy the Pareto rule, run

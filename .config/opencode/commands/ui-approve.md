@@ -11,14 +11,14 @@ approver. You never approve on your own.
 - `git status --porcelain` must be empty. Ignored files do not appear; if tracked changes do, list
   them and stop: the approval commit must contain only the approval.
 - `tests/printer/approved/` must contain at least one artifact. If it is empty, report that the
-  first approval is manual: copy the received artifacts into approved, update the specs and skip
-  fields, and commit with `📝 Approve print baseline: <screens>`. Stop.
-- `specs/*.spec.toml` must exist. If none does, report and stop.
+  first approval is manual: copy the received artifacts into approved, update the acceptance tests and skip
+  markers, and commit with `📝 Approve print baseline: <screens>`. Stop.
+- `tests/test_acceptance_*.py` must exist. If none does, report and stop.
 - If the development container is missing, report that and stop.
 - Run `docker exec ${PWD##*/}_dev make print`. It refreshes `tests/printer/received/`.
-- Run `docker exec ${PWD##*/}_dev make verify` and `docker exec ${PWD##*/}_dev make tests`. Every
+- Run `docker exec ${PWD##*/}_dev make acceptance` and `docker exec ${PWD##*/}_dev make tests`. Every
   suite must pass. If one fails, report it and stop; do not compare or approve.
-- Read `specs/*.spec.toml` once.
+- Read `tests/test_acceptance_*.py` once.
 - Read `git log` since the last `📝 Approve print baseline` commit, or the last eight commits if
   none. Every `🛑🧪` commit since the last approval carries a `Screens and states:` paragraph;
   their union is the scope record. If a `🛑🧪` commit lacks the paragraph, report it and stop:
@@ -54,7 +54,7 @@ For each scenario:
 - Write `/tmp/opencode/ui-review.json` with:
   - `capture_time`: mtime of the newest received file, ISO 8601.
   - `head`: `git rev-parse HEAD`.
-  - `suites`: the results of `print`, `verify`, and `tests`.
+  - `suites`: the results of `print`, `acceptance`, and `tests`.
   - `scenarios`: one entry for each `changed` or `new` scenario with `name`, `spec` (`match`,
     `gap`, or `contradiction`), `scope` (`expected` or `unexpected`), and `note`.
 - Run `docker exec ${PWD##*/}_dev make review`. It writes `tests/printer/review.html` and exits
@@ -74,24 +74,24 @@ Act only after the human explicitly decides in this session.
 - On rejection: copy nothing and commit nothing. List the rejected states, the rule or issue, and
   the received and approved paths. Stop.
 - On approval:
-  - When an approved difference is a behaviour that no criterion states, add the criterion to the
-    matching `specs/*.spec.toml` and its test to `tests/test_acceptance_*.py`. Do not add a
-    criterion for appearance the print already records, and do not rewrite unrelated criteria.
+  - When an approved difference is a behaviour that no test states, add it to the matching
+    `tests/test_acceptance_*.py` as a test with its Given, When, Then docstring. Do not add a
+    test for appearance the print already records, and do not rewrite unrelated tests.
   - Update the styleguide when the repository has one, so every changed or new component or state
     has a matching sample. Do not change production code here.
-  - Stage the specs, tests, and styleguide you edited.
+  - Stage the tests and styleguide you edited.
   - Run `docker exec ${PWD##*/}_dev make approve`. It copies the accepted artifacts, edits
-    deterministic specs or skip fields, stages them, and prints the staged paths.
+    deterministic tests or skip markers, stages them, and prints the staged paths.
   - Check the staged set against the report and your edits. Stop if it includes `received/`,
     `review.html`, or an unrelated file.
   - Commit with `📝 Approve print baseline: <screens>` on the first line, a blank second line, and
-    a body listing the approved scenarios, the reviewed HEAD, the spec and test edits, the
+    a body listing the approved scenarios, the reviewed HEAD, the test edits, the
     document edits, the acknowledged drift, and the fact that the acceptance tests, approved
-    artifacts, specs, and design documents now agree.
+    artifacts, and design documents now agree.
   - Report the commit hash and `git revert <hash>`.
 - If every scenario is `same` and no document needs an edit, report `No visual difference; nothing
   to approve.` and stop. Do not invent a baseline.
-- If every scenario is `same` but the specs or styleguide should record a behaviour-only change,
+- If every scenario is `same` but the acceptance tests or styleguide should record a behaviour-only change,
   report that and ask the human. On approval, edit only those documents and commit
   `📝 Record approved behaviour: <screens>`; copy no artifacts and print the undo command.
 

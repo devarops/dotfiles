@@ -15,7 +15,7 @@ Run these commands in order. Each reads `~/.config/opencode/documentation-contra
 3. `sync-docs`
 4. `sync-changelog`
 5. `sync-readme`
-6. `sync-specs`
+6. `sync-acceptance`
 7. `sync-todo`
 
 A missing optional file is not a failure; continue with the next command. Any other failure stops the close.
@@ -29,7 +29,7 @@ Verify and report any mismatch.
 `DOCS.md` lists all current public-interface elements and nothing else; it lists no planned element.
 `CHANGELOG.md` records all changes to `DOCS.md` elements, and nothing else.
 `TODO.md` is a flat ordered list; every item has a `Done:` line, and no item carries design detail.
-`specs/*.spec.toml` holds observable criteria; no criterion is restated in `DESIGN.md` or `DOCS.md`.
+The acceptance suite holds the observable criteria; no criterion is restated in `DESIGN.md` or `DOCS.md`.
 
 ## Hand off
 

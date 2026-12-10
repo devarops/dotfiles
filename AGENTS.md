@@ -28,7 +28,7 @@ out, and hides untracked files.
 
 - **`dev-*`** uses the development image: `Dockerfile.dev`, the `develop` Compose
   profile and service, and the `:develop` tag. It builds FROM the production image
-  and carries qed plus the testing and development tools. `open` starts the session
+  and carries the testing and development tools. `open` starts the session
   with `dev-run`; where a repository has no `develop` service, `dev-run` fails, so add
   the dev image.
 - **`prod-*`** uses the production image: `Dockerfile`, the default Compose service,
@@ -100,10 +100,10 @@ Configuration files, aliases, and internal helpers are implementation, not part 
 - `task-*` tracks `.OPEN.md`: flat `- [ ]` or `- [*]` items with a six-space `Done:` line.
   `/start` accepts only an absent or zero-byte file; `sync-todo` purges and deletes it.
 - `sync-*` brings the six documentation files in line — `README.md`, `AGENTS.md`, `DESIGN.md`,
-  `DOCS.md`, `CHANGELOG.md`, and `TODO.md` — plus `specs/`. `/sync-design` keeps the design's
-  status table honest and reports prose drift; `/sync-specs` drains the backlog into the
-  verification plan. `/end` runs them in order: agents, design, docs, changelog, readme,
-  specs, todo.
+  `DOCS.md`, `CHANGELOG.md`, and `TODO.md` — plus the acceptance suite. `/sync-design` keeps
+  the design's status table honest and reports prose drift; `/sync-acceptance` drains the
+  backlog into the verification plan. `/end` runs them in order: agents, design, docs,
+  changelog, readme, acceptance, todo.
 - `DESIGN.md` is the system's prose flowchart: one block per top-level section, a
   `planned`/`built` status table with evidence, local rationale per block, and a closing
   decisions section. `AGENTS.md` is the developer manual, not the design.
@@ -111,7 +111,7 @@ Configuration files, aliases, and internal helpers are implementation, not part 
   and no design detail; the list order is the build order. The design detail lives in
   `DESIGN.md`.
 - `reconcile-backlog` probes the live public API, rewrites the client's API-assumption
-  and item tables in `TODO.md`, and refreshes the spec and test skip reasons; it never
+  and item tables in `TODO.md`, and refreshes the test skip reasons; it never
   removes a `skip` and never stages or commits.
 - The `voice-*` family toggles spoken replies for one session using the conversation alone,
   with no file or configuration. It calls `say`, which needs Kokoro under
@@ -121,17 +121,17 @@ Configuration files, aliases, and internal helpers are implementation, not part 
   in every other field except `category`; `reference-classify` owns `category`. The commands do
   not name one another.
 - The ATDD outer loop is `atdd-*`; `tdd-*` and `afk-*` are the interactive and
-  autonomous inner loops. `atdd-acceptance` reports a failing criterion without an error,
-  emits `<promise>COMPLETE</promise>` when none is skipped, and otherwise removes one `skip`
-  for `atdd-red`, leaving the edit for the harness. In the autonomous Red phase, `afk-red`
+  autonomous inner loops. `atdd-acceptance` reports a failing test without an error,
+  emits `<promise>COMPLETE</promise>` when none is skipped, and otherwise removes one skip
+  marker for `atdd-red`, leaving the edit for the harness. In the autonomous Red phase, `afk-red`
   writes and validates one failing unit test and `afk-fail` re-validates and commits it.
 - The mutation loop is `afk-mutant-kill` and `afk-mutant-commit`. The first runs the
   mutation suite, adds one test under `tests/` that kills a survivor, and leaves it
   uncommitted; the second commits it once `make tests` passes.
 - The UI loop splits by artifact. `ui-red` is the gate and the visual Red: when a change can
-  be expressed as a qed criterion, it reports a paste-ready criterion and stops; the user
-  adds the criterion manually, retires the old criterion, and `atdd-red` writes the test and
-  retires the old test. Only a change no acceptance test can express becomes a capture
+  be expressed as an acceptance test, it reports a paste-ready test stub and stops; the user
+  adds the stub manually, retires the old test, and `atdd-red` writes its body and retires
+  the old test. Only a change no acceptance test can express becomes a capture
   scenario. The behavioural path is `atdd-red`, `afk-red`, `afk-fail`, `afk-green`,
   `atdd-acceptance`, `ui-approve`, with `afk-refactor` optional; the visual-only path is
   `ui-red`, `ui-green`, `ui-approve`, `ui-refactor`. `ui-green` changes production code,

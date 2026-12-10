@@ -31,5 +31,5 @@ The kill prompt left one new test under `tests/` and no other change. This comma
   1. Explain why the mutant survived: the gap in the suite that let the change pass.
   2. Explain what the test does now to catch it.
   3. State what this test leaves uncovered, or what the next hunt should take.
-- Do not name an acceptance criterion, add a `Screens and states:` paragraph, or use a Conventional Commit prefix.
+- Do not name an acceptance test, add a `Screens and states:` paragraph, or use a Conventional Commit prefix.
 - Do not amend, push, or stage unrelated files.

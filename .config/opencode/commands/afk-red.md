@@ -10,19 +10,19 @@ The Red phase identifies the behavioral gap between the current system and the f
 
 ## Task
 
-- The failing acceptance criterion is the first failing unskipped criterion in spec-path order, then criterion order.
+- The failing acceptance test is the first failing unskipped test in file order, then definition order.
 - Verify that the working tree is clean: no staged changes, no modified or deleted tracked files, and no untracked files or directories.
 - If any uncommitted change exists, output <error>FAIL: uncommitted changes detected</error> and stop.
-- Read every top-level `specs/*.spec.toml`; do not recurse. Zero specs, or duplicate `name` fields: output <error>FAIL: acceptance spec not found or ambiguous</error> and stop.
-- Run `docker exec ${PWD##*/}_dev make verify` from the repository root. It calls `qed verify specs`.
-- If no unskipped criterion fails, report that and stop; acceptance owns completion.
-- If more than one unskipped criterion fails, output <error>FAIL: multiple failing acceptance criteria detected</error> and stop.
-- Qed names the failed spec. Resolve it to its file by the `name` field; an unknown name: output <error>FAIL: acceptance spec not found or ambiguous</error> and stop.
-- Read the failing acceptance criterion's description and its `verify` block.
+- Require at least one test under `tests/test_acceptance_*`; zero tests: output <error>FAIL: acceptance suite not found</error> and stop.
+- Run `docker exec ${PWD##*/}_dev make acceptance` from the repository root. It runs every acceptance test.
+- If no unskipped test fails, report that and stop; acceptance owns completion.
+- If more than one unskipped test fails, output <error>FAIL: multiple failing acceptance tests detected</error> and stop.
+- Read the failing test's docstring scenario; it is the criterion. A test with no docstring: output <error>FAIL: acceptance scenario not found</error> and stop.
+- Read the failing acceptance test's file, node, and docstring scenario.
 - Read `git log --patch --max-count 8` and read the full commit messages and diffs. The messages carry the lessons, rationale, and the ATDD position of the session.
 - Analyze the existing unit test suite to determine the system's current observable behavior.
 - Infer the current behavior strictly from the tests, not from assumptions about the implementation.
-- Compare the current behavior against the failing acceptance criterion to identify the behavioral gap.
+- Compare the current behavior against the failing acceptance test's scenario to identify the behavioral gap.
 - Run the unit test suite with `docker exec ${PWD##*/}_dev make tests`. If a unit test already fails, report it and stop: the red unit test is already committed and the next move belongs to green.
 - Read the Thorns around the Gold rule at https://blog.cleancoder.com/uncle-bob/2014/11/19/GoingForTheGold.html before choosing or approving a test. Use its definitions of exceptional, degenerate, and ancillary behaviors, in that order, before the core. Repeat across Red cycles until the suite covers them.
 - Identify the next minimal failing test that represents the smallest possible behavioral increment toward closing the gap.
@@ -39,13 +39,13 @@ The Red phase identifies the behavioral gap between the current system and the f
 - Confirm that exactly one unit test fails.
 - Confirm that the failure is an assertion or interface-absence error inside the test body, such as a missing key, missing attribute, 404, unknown CLI command, or nonzero CLI exit.
 - A collection, import, or syntax error is not a valid Red. Output <error>FAIL: test does not run</error> and stop.
-- Confirm that the failure aligns with the expected behavioral gap between the current behavior and the failing acceptance criterion.
+- Confirm that the failure aligns with the expected behavioral gap between the current behavior and the failing acceptance test.
 - Confirm that the test follows the Thorns around the Gold rule above.
-- Confirm that the test does not prematurely close the acceptance criterion and requires the smallest possible production change.
+- Confirm that the test does not prematurely close the acceptance test and requires the smallest possible production change.
 - If no unit test fails, if more than one unit test fails, if the failure is not the right reason, if the test grabs the core before the thorns, or if the test needs more than the smallest production change, output <error>FAIL: [the condition]</error> and stop. Do not investigate, repair, or commit.
 - Leave the test and its fixtures uncommitted for `afk-fail`. Do not commit.
 
 ## Report
 
-- Report the selected acceptance criterion, its spec path, the test path, and the expected failure.
+- Report the selected acceptance test, its file and node, the unit test path, and the expected failure.
 - Stop. Do not proceed to Green or Refactor.
