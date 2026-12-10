@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `update-issue` now takes a GitHub issue or a Todoist task, uses Todoist's canonical workflow labels in both systems, and requires an outcome title.
 - qed is gone: the OpenCode commands, the documentation contract, and the loop now use the acceptance suite, and `sync-specs` is renamed `sync-acceptance`.
 - `ask-me` now carries the merged interview prompt at a middle depth, with tradeoffs, a recommendation, and one stop rule.
 - `end` now runs `sync-design` after `sync-agents`, before `sync-docs`, and `sync-acceptance` after `sync-readme`, before `sync-todo`.

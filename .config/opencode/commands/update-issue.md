@@ -1,51 +1,51 @@
 ---
-description: $1: issue number or URL. Reconcile one GitHub issue around one next action, open and closed lists, and a dated changelog.
+description: $1: GitHub issue or Todoist task ID/URL. Reconcile one item around one next action and a dated changelog.
 ---
 
-# Update an Issue
+# Update an Issue or Task
 
-Reconcile one GitHub issue: one next action, an open backlog, a closed history, and a dated changelog.
+Reconcile one work item: one next action, an open backlog, a closed history, and a dated changelog.
 If `$1` is empty, report the missing argument and stop.
 
 ## Gate
 
-- `$1` is an issue number or a GitHub issue URL.
-- A URL supplies repository and number; a number defaults to `IslasGECI/kanban`.
-- `gh issue view` must succeed and the issue must be unlocked; otherwise report and stop.
-- Read `~/.config/opencode/next-action-checks.md`; if it is missing, report and stop.
+- A URL's host decides: `github.com` is an issue, `app.todoist.com` a task (ID = last hyphen segment). A bare integer defaults to `IslasGECI/kanban`; any other token is a Todoist ID. A miss stops; no fallback.
+- GitHub: `gh issue view` must succeed and the issue must be unlocked; a missing workflow label is a fault; name it and stop.
+- Todoist: the tools must exist and `fetch-object` must succeed; otherwise stop.
+- Read `~/.config/opencode/next-action-checks.md`; if missing, stop.
 - Never stage or commit.
 
 ## Read and evidence
 
-Read the body, comments, labels, state, and linked artifacts with `gh issue view <number> --repo <owner/repo> --comments --json title,body,comments,labels,state`.
-Fetch each URL that bears on a verdict; search `$HOME/repositorios` and GitHub for commits, pull requests, files, and issues.
+Read the record: GitHub with `gh issue view <number> --repo <owner/repo> --comments`; Todoist with `fetch-object`, `find-comments`, `find-activity`, and `view-attachment`.
+Fetch relevant URLs; search `$HOME/repositorios`, GitHub, and Todoist.
 Read <https://islas.dev/guia_de_estilo/prosa>.
-A verdict needs a file, commit, merged pull request, issue state, or linked artifact.
-When the record is silent, ask one question at a time with a recommended answer and a one-line justification.
-Record an answer absent from the record as `Según <nombre>, <fecha>: <claim>.` in the issue's language.
-Give each item and goal one verdict: Delivered, Superseded, Moved, Removed, or Pending.
+A verdict needs an artifact: a file, commit, merged pull request, item state, comment, attachment, or link.
+When the record is silent, ask one question with a recommendation and a reason.
+Record an answer absent from the record as `Según <nombre>, <fecha>: <claim>.` in the item's language.
+Give each item one verdict: Delivered, Superseded, Moved, Removed, Pending.
 Name the replacement or destination for Superseded and Moved; Removed lives only in the comment; Pending goes to line 1 or `## Open`.
 Do not mark a negative as delivered; ask. One item, one place.
 
-## Next action
+## Title and next action
 
-Line 1 alone gets the four checks in `~/.config/opencode/next-action-checks.md`.
-When a line is needed, the user names it. Apply the checks in order; report the first failure, ask one question, propose wording, and wait for approval of the exact string.
-Never repair silently; preserve a valid line 1 and ask only when it is missing, done, or fails a check.
+The title must state a real outcome, in active voice and short sentences, with English technical terms: what success looks like when finished. Keep a compliant title; otherwise propose the exact rewrite and wait.
+Line 1 alone gets the four checks in `~/.config/opencode/next-action-checks.md`. The user names it. Apply the checks in order; report the first failure, ask one question, propose wording, and wait for the exact string before the draft.
+Never repair silently; keep a valid line 1 and ask only when missing, done, or failing.
 
 ## Body
 
-Write in the issue's language. Use `Context`, `Open`, `Closed` in English and `Contexto`, `Pendientes`, `Terminado` in Spanish.
+Write in the item's language: `Context`, `Open`, `Closed` in English; `Contexto`, `Pendientes`, `Terminado` in Spanish.
 Line 1 is `- [ ] <next action>. Done: <done>`, or `Hecho:` in Spanish.
 
 ```markdown
 - [ ] <next action>. Done: <done>
 
 ## Context
-<free structure: what and why, material, references>
+<what and why, material, references>
 
 ## Open
-- [ ] <open item that is not the next action>
+- [ ] <open item, not the next action>
 
 ## Closed
 - [x] <delivered item>
@@ -53,57 +53,57 @@ Line 1 is `- [ ] <next action>. Done: <done>`, or `Hecho:` in Spanish.
 - [x] <moved item> (movido)
 ```
 
-Start with line 1, no leading rule; omit empty sections; preserve the existing `## Context` structure; keep each list's order.
-Delivered items are plain; superseded and moved get the short tag in the issue's language; removed items live only in the comment.
-Keep the title unless it contradicts the goal; report a proposed title; use active voice, short sentences, and English technical terms.
-
-## Lifecycle and destinations
-
-When line 1 is done, move it to `## Closed`; ask for the new line 1, promoting from `## Open` or naming a new one.
-When a valid line 1 is replaced, move the old one to `## Open` if still open, or `## Closed` if done.
-Close only when there is no line 1, `## Open` is empty, every leftover has a destination or removal record, and the user approves; use `--reason completed` for `Completed` or `--reason "not planned"` for `Abandoned/Obsolete`.
-Reopen only when evidence shows active work or an unmet goal, the user approves, and a valid line 1 is named.
-For each item leaving the issue, search first for an existing destination: a new issue, a `TODO.md` item, a recurrator task in `$HOME/.config/recurrator/tasks.csv`, a wiki page or blog post, or an explicit "no hacer".
-Link an existing destination instead of duplicating it; read a file destination and match its structure.
-For a wiki page or blog post, create the issue or `TODO.md` item that names it; do not write its prose.
+Start with line 1; omit empty sections; preserve `## Context`; keep list order.
+Delivered items are plain; superseded and moved get the language's short tag; removed items live only in the comment.
 
 ## Status
 
-Set one `Status:` label, in this order:
+Set one workflow label. Todoist's strings are canonical; GitHub uses the same four: `🟠🚧 WIP`, `🔴🪨 bloqueado`, `🟠🔎 reespecificacion`, `⚪⏳ snoozed`.
+`Available` is no label; `Completed` and `Abandoned/Obsolete` are state; no review state.
+Remove other workflow labels, keep the rest, and on Todoist send the full list.
 
-1. No line 1 and no `## Open`: `Completed` if the goal was achieved; `Abandoned/Obsolete` if it was dropped.
+1. No line 1, no `## Open`: `Completed` if achieved, else `Abandoned/Obsolete`.
 2. Goal unclear or contradicted: `Respecification Needed`.
-3. Line 1 is a bounded wait: `Blocked`.
-4. Line 1 is review or approval: `Review Needed`.
-5. Line 1 shows started work: `Work In Progress`.
-6. Otherwise: `Available`.
+3. Bounded wait: keep `Snoozed` or `Blocked`; if neither, ask time only (`Snoozed`) or otherwise (`Blocked`).
+4. Started work: `Work In Progress`.
+5. Otherwise: `Available`.
 
-Remove every other `Status:` label; leave non-status labels alone.
+## Lifecycle, destinations, and idle
+
+When line 1 is done, move it to `## Closed`; when replaced, move it to `## Open` if open or `## Closed` if done; ask for the new line 1 from `## Open` or a new one.
+Close only when no line 1, `## Open` empty, every leftover has a destination or removal record, and the user approves: GitHub closes as completed or not planned; Todoist completes, recording the abandonment reason.
+Reopen only when evidence shows active work or an unmet goal, the user approves, and a line 1 exists: GitHub reopens, Todoist uncompletes.
+Never complete a recurring Todoist task; reconcile it and ask the user to act in the app.
+Four weeks without activity (comment, edit, label, or completion) asks: still committed? `Snoozed` is exempt; if not, snooze or close.
+For each departing item, search both systems for a destination: a GitHub issue, Todoist task, `TODO.md` item, recurrator task, wiki page, blog post, or "no hacer".
+Ownership decides: GitHub items go to team destinations, Todoist items to personal ones; cross-system creation needs the user's word.
+Link an existing destination; read a file destination and match its structure.
+For a wiki page or blog post, create the issue or `TODO.md` item that names it; write no prose.
 
 ## Changelog and approval
 
-Append one `## YYYY-MM-DD` comment per run with one bullet per event: created; closed as delivered, superseded, or moved; removed; reopened; next action changed; status changed.
-Use the issue's language; include the evidence or attestation, the destination for superseded and moved items, and the reason for removed items. Link external artifacts. Write no comment when nothing changed.
-Present one draft with the full body, the changelog comment, the status label, every destination and its exact write, and the close or reopen.
-The next-action line needs its own approval of the exact string before the draft.
-Wait; apply edits and present again. Write only the draft the user approves in its presented form.
+Append one `## YYYY-MM-DD` comment per run, one bullet per event; none when nothing changed.
+Use the item's language; include evidence or attestation, destinations for superseded and moved items, reasons for removed items, and links.
+On Todoist, post silent with `notifyUsers: ["none"]`.
+Present one draft with the body, title, comment, label, destinations, and the close or reopen. Wait; apply and present again; write only the approved draft as presented.
 
 ## Write
 
-Update the body with `gh issue edit --body-file`; post the comment with `gh issue comment --body-file`; set the label with `--add-label` and `--remove-label`; create or update each destination; close or reopen last.
-Read the issue back and verify the body, comment, label, state, and destinations.
-Report the issue, verdicts, next action and checks, label, comment, destinations, state changes, files, and verification; state that nothing was staged or committed.
+Update the title and body with `gh issue edit --title <title> --body-file` or `update-tasks` (content and description only); comment with `gh issue comment --body-file` or `add-comments`; label with `--add-label`/`--remove-label` or the full list; create or update destinations; close or reopen last.
+Read back and verify body, title, comment, label, state, destinations.
+Report the item, verdicts, checks, title, label, comment, destinations, files, state changes, verification; nothing was staged or committed.
 
 ## Idempotency
 
 Each durable action names its precondition:
 
-- Line 1: the computed action differs; after, it matches.
-- Open or Closed: an item's presence or tag differs; after, it matches.
-- Context: a material fact differs; after, it matches.
-- Comment: an event is absent; after, it is present.
-- Label: the computed label is not the only `Status:` label; after, it is.
-- Destination: none exists; after, it exists.
-- Close or reopen: the Lifecycle conditions hold; after, the state changes.
+- Line 1: computed action differs; after, matches.
+- Open or Closed: presence or tag differs; after, matches.
+- Context: a material fact differs; after, matches.
+- Title: not an outcome; after, it is.
+- Comment: event absent; after, present.
+- Label: the workflow set differs; after, it matches.
+- Destination: none; after, it exists.
+- Close, complete, or reopen: Lifecycle conditions hold; after, the state changes.
 
-A run with no new fact and no approved state change writes nothing; report "sin cambios" and stop.
+A run with no new fact and no approved change writes nothing; report "sin cambios".
