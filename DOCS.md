@@ -317,9 +317,9 @@ Tidy the command by repairing defects, generalizing over-specific rules, and sta
 Parameters: $1 command name.
 
 ### /update-issue
-Reconcile one GitHub issue or Todoist task around one next action, an open backlog, a closed history, and a dated changelog.
-Parameters: $1 GitHub issue number/URL or Todoist task ID/URL.
-Errors: reports the missing argument or an unresolved target and stops.
+Reconcile one work item — a GitHub issue, a Todoist task, or a ClickUp task — as a project around one next action, an open backlog, a closed history, and a dated changelog.
+Parameters: $1 GitHub issue number/URL, Todoist task URL, or ClickUp task URL.
+Errors: reports the missing argument, an unresolved target, or a failed system gate, and stops.
 
 ### /write-r-script
 Generate beginner-friendly, linear R scripts with strict naming conventions, modular file-based I/O, and Spanish commentary.

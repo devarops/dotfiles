@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `voice-on`, `voice-off`, and `voice-replay` OpenCode commands: toggle spoken replies for the session and replay the most recent note.
 - `ui-red`, `ui-green`, `ui-refactor`, and `ui-approve` OpenCode commands: run the local UI loop against the make targets.
 - `update-issue` OpenCode command: reconcile one GitHub issue around one next action and a dated changelog.
+- `workflow-systems.md`: the canonical states, per-system encodings, and read and write recipes used by `update-issue`.
 - `atdd-red` OpenCode command: write the acceptance test for the first failing criterion whose test is missing.
 - `sync-acceptance` OpenCode command: route each TODO item to its acceptance test, unit test, or UI capture, and empty the backlog.
 - `sync-design` OpenCode command: keep `DESIGN.md`'s planned/built status table honest and report prose drift.
@@ -21,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `update-issue` now takes a GitHub issue or a Todoist task, uses Todoist's canonical workflow labels in both systems, and requires an outcome title.
+- `update-issue` now reconciles a GitHub issue, a Todoist task, or a ClickUp task, uses GitHub issue statuses instead of labels, and reads the per-system states and recipes from `workflow-systems.md`.
 - qed is gone: the OpenCode commands, the documentation contract, and the loop now use the acceptance suite, and `sync-specs` is renamed `sync-acceptance`.
 - `ask-me` now carries the merged interview prompt at a middle depth, with tradeoffs, a recommendation, and one stop rule.
 - `end` now runs `sync-design` after `sync-agents`, before `sync-docs`, and `sync-acceptance` after `sync-readme`, before `sync-todo`.
