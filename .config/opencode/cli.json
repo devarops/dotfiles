@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "session.tab.next": "<leader>j",
+    "session.tab.previous": "<leader>k"
+  },
+  "theme": {
+    "name": "gruvbox"
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "thinking": "hide"
+  },
+  "animations": true,
+  "terminal": {
+    "copy": "select"
+  },
+  "prompt": {
+    "paste": "full"
+  }
+}
