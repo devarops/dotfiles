@@ -13,7 +13,7 @@ function _MODULE.solo()
 end
 
 function _MODULE.tty()
-    vim.cmd("colorscheme elflord")
+    vim.cmd("colorscheme desert")
     vim.opt.number = false
     vim.opt.relativenumber = false
 end
