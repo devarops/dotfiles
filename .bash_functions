@@ -123,8 +123,8 @@ omega_deck_journal () {
   local ssh_key="${OMEGA_DECK_SSH_KEY:-$HOME/.ssh/id_ed25519}"
   local ip state
 
-  make -C "$control" create || return 1
-  make -C "$control" setup || return 1
+  make --directory "$control" create || return 1
+  make --directory "$control" setup || return 1
 
   ip="$(multipass info "$vm_name" | awk -F': *' '$1 == "IPv4" { print $2; exit }')"
   if [ -z "$ip" ]; then
@@ -145,10 +145,10 @@ omega_deck_journal () {
   done
 
   if [ "$state" = "Stopped" ]; then
-    make -C "$control" destroy
+    make --directory "$control" destroy
   else
     echo "Omega Deck VM '$vm_name' is still running."
-    echo "Recover it and run 'make -C $control destroy' when done."
+    echo "Recover it and run 'make --directory $control destroy' when done."
   fi
 }
 
