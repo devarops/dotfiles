@@ -139,7 +139,7 @@ omega_deck_journal () {
     "omega@${ip}" /usr/local/bin/omega-journal-session
 
   for _ in $(seq 1 30); do
-    state="$(multipass info "$vm_name" | awk -F': *' '$1 == "State" { print $2; exit }')"
+    state="$(multipass info "$vm_name" 2>/dev/null | awk -F': *' '$1 == "State" { print $2; exit }')"
     [ "$state" = "Stopped" ] && break
     sleep 1
   done
