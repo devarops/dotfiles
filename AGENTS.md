@@ -12,17 +12,18 @@ out, and hides untracked files.
 ## Layout
 
 - **Shell**: `.bash_aliases` (aliases; sources `.bash_functions` and `~/.vault/.secrets`),
-  `.bash_functions` (`devserver`, `open`, `close`, `fw`).
+  `.bash_functions` (`devserver`, `open`, `close`, `fw`, `omega_deck_journal`).
+  The `journal` alias runs `omega_deck_journal`, which drives the `omega-deck`
+  repository's control targets; the Omega Deck environment configuration lives
+  in that repository.
 - **Terminal**: `.tmux.conf`.
-- **Editor**: `.config/nvim/` (Lua). `omegadeck.lua` is a separate profile referenced by
-  `.config/journalot/config`.
+- **Editor**: `.config/nvim/` (Lua).
 - **OpenCode**: `.config/opencode/` — `commands/`, `prose-options.md`,
   `next-action-checks.md`, `workflow-systems.md`, `documentation-contract.md`,
   `refactor-references.md`, and a global `AGENTS.md`, which OpenCode reads without
   configuration. No custom agents exist; a session starts on the default agent.
 - **Other**: `.gitconfig` (default branch `develop`, editor `nvim`, global ignore),
-  `.config/git/ignore` (`.OPEN.md`, Python and R artifacts), `.ssh/config`, `.lintr` (R),
-  `.config/journalot/config`.
+  `.config/git/ignore` (`.OPEN.md`, Python and R artifacts), `.ssh/config`, `.lintr` (R).
 
 ## Shell vocabulary
 

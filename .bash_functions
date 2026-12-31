@@ -116,6 +116,42 @@ fw () {
 #                                                     |___/     
 #
 
+# Write in the Omega Deck environment: fresh VM, provisioning, writing session.
+omega_deck_journal () {
+  local control="$HOME/repositorios/omega-deck/control"
+  local vm_name="${OMEGA_DECK_VM_NAME:-omega-deck}"
+  local ssh_key="${OMEGA_DECK_SSH_KEY:-$HOME/.ssh/id_ed25519}"
+  local ip state
+
+  make -C "$control" create || return 1
+  make -C "$control" setup || return 1
+
+  ip="$(multipass info "$vm_name" | awk -F': *' '$1 == "IPv4" { print $2; exit }')"
+  if [ -z "$ip" ]; then
+    echo "❌ Could not determine the Omega Deck VM IP address." >&2
+    return 1
+  fi
+
+  ssh -t -A \
+    -i "$ssh_key" \
+    -o StrictHostKeyChecking=no \
+    -o UserKnownHostsFile=/dev/null \
+    "omega@${ip}" /usr/local/bin/omega-journal-session
+
+  for _ in $(seq 1 30); do
+    state="$(multipass info "$vm_name" | awk -F': *' '$1 == "State" { print $2; exit }')"
+    [ "$state" = "Stopped" ] && break
+    sleep 1
+  done
+
+  if [ "$state" = "Stopped" ]; then
+    make -C "$control" destroy
+  else
+    echo "Omega Deck VM '$vm_name' is still running."
+    echo "Recover it and run 'make -C $control destroy' when done."
+  fi
+}
+
 # Activa modo Vim
 set -o vi
 
